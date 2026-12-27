@@ -1,17 +1,34 @@
 import { Link } from '@tanstack/react-router'
+import { portfolioUseCases } from '../../composition/container'
 import { CATEGORY_LABELS, type Project } from '../../domain/entities/project'
+import { Image } from '../components/Image'
 
 interface ProjectDetailPageProps {
   project: Project
 }
 
 export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
+  const allProjects = portfolioUseCases.getProjects()
+  const currentIndex = allProjects.findIndex((item) => item.slug === project.slug)
+  const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : undefined
+  const nextProject =
+    currentIndex >= 0 && currentIndex < allProjects.length - 1
+      ? allProjects[currentIndex + 1]
+      : undefined
+
   return (
     <article className="flex flex-col gap-7">
       {/* Breadcrumb & Metadata */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[12px] leading-[16px] text-[#3E4947]">
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Link
+              to="/projects"
+              className="hover:text-[#005C55] hover:underline hover:underline-offset-2"
+            >
+              ← Semua Proyek
+            </Link>
+            <span aria-hidden="true">/</span>
             <Link
               to="/projects"
               search={{ category: project.category }}
@@ -40,14 +57,17 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
       </header>
 
       {/* Project Screenshot — nested corner radius: outer 14px - padding 10px = inner 4px */}
-      <figure className="flex flex-col gap-2.5 rounded-[14px] border border-[#BDC9C6] bg-[#E1EEEA] p-2.5">
+      <figure
+        key={project.slug}
+        className="flex flex-col gap-2.5 rounded-[14px] border border-[#BDC9C6] bg-[#E1EEEA] p-2.5"
+      >
         <div className="overflow-hidden rounded-[4px] border border-[#BDC9C6] bg-white">
-          <img
+          <Image
             src={project.image}
             alt={project.title}
             width={1280}
             height={720}
-            fetchPriority="high"
+            priority
             className="aspect-video w-full object-cover"
           />
         </div>
@@ -154,6 +174,50 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             )}
           </div>
         </div>
+
+        {/* Previous / Next Project Navigation */}
+        <nav
+          aria-label="Navigasi antar proyek"
+          className="flex flex-wrap items-center justify-between gap-3 border-t border-[#BDC9C6] pt-4 font-mono text-[12px] leading-[16px]"
+        >
+          {prevProject ? (
+            <Link
+              to="/projects/$slug"
+              params={{ slug: prevProject.slug }}
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-[#005C55] hover:text-[#0F766E] hover:underline hover:underline-offset-4 sm:min-h-0"
+            >
+              <span aria-hidden="true">←</span>
+              <span>{prevProject.shortTitle}</span>
+            </Link>
+          ) : (
+            <Link
+              to="/projects"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-[#3E4947] hover:text-[#005C55] hover:underline hover:underline-offset-4 sm:min-h-0"
+            >
+              <span aria-hidden="true">←</span>
+              <span>Semua Proyek</span>
+            </Link>
+          )}
+
+          {nextProject ? (
+            <Link
+              to="/projects/$slug"
+              params={{ slug: nextProject.slug }}
+              className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-[#005C55] hover:text-[#0F766E] hover:underline hover:underline-offset-4 sm:min-h-0"
+            >
+              <span>{nextProject.shortTitle}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ) : (
+            <Link
+              to="/projects"
+              className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-[#3E4947] hover:text-[#005C55] hover:underline hover:underline-offset-4 sm:min-h-0"
+            >
+              <span>Lihat Semua Proyek</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
+        </nav>
       </div>
     </article>
   )

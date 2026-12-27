@@ -1,11 +1,15 @@
 import { Link } from '@tanstack/react-router'
 import { portfolioUseCases } from '../../composition/container'
+import { useCopyToClipboard } from '../hooks/useCopyToClipboard'
+import { CheckIcon, CopyIcon } from '../components/Icons'
+import { Image } from '../components/Image'
 import { ProjectCard } from '../components/ProjectCard'
 
 export function HomePage() {
   const profile = portfolioUseCases.getProfile()
   const featuredProjects = portfolioUseCases.getFeaturedProjects()
   const experiences = portfolioUseCases.getExperiences()
+  const { copied, copy } = useCopyToClipboard()
 
   return (
     <div className="flex flex-col gap-12">
@@ -46,23 +50,41 @@ export function HomePage() {
               >
                 Lihat Semua Proyek
               </Link>
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] px-1 font-mono text-[13px] leading-[18px] text-[#005C55] underline underline-offset-4 transition-colors duration-150 hover:text-[#0F766E] sm:min-h-[40px]"
-              >
-                Hubungi via email
-              </a>
+              <div className="inline-flex items-center gap-2">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] px-1 font-mono text-[13px] leading-[18px] text-[#005C55] underline underline-offset-4 transition-colors duration-150 hover:text-[#0F766E] sm:min-h-[40px]"
+                >
+                  Hubungi via email
+                </a>
+                <button
+                  type="button"
+                  onClick={() => copy(profile.email)}
+                  aria-label={copied ? 'Email tersalin' : 'Salin alamat email'}
+                  title={copied ? 'Email tersalin' : 'Salin alamat email'}
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#BDC9C6] bg-[#F1F4F3] text-[#3E4947] transition-[border-color,color,transform] duration-150 ease-out hover:border-[#005C55] hover:text-[#005C55] active:scale-[0.94] sm:min-h-[34px] sm:min-w-[34px]"
+                >
+                  {copied ? (
+                    <CheckIcon className="size-4 text-[#005C55]" />
+                  ) : (
+                    <CopyIcon className="size-4" />
+                  )}
+                </button>
+                <span aria-live="polite" className="sr-only">
+                  {copied ? 'Alamat email berhasil disalin' : ''}
+                </span>
+              </div>
             </div>
           </div>
 
-          <figure className="w-full max-w-[248px] justify-self-start overflow-hidden rounded-[14px] border border-[#BDC9C6] bg-[#F1F4F3] p-2.5 md:justify-self-end">
+          <figure className="w-full max-w-[264px] justify-self-center overflow-hidden rounded-[14px] border border-[#BDC9C6] bg-[#F1F4F3] p-2.5 md:max-w-[248px] md:justify-self-end">
             <div className="overflow-hidden rounded-[4px] border border-[#BDC9C6] bg-[#E1EEEA]">
-              <img
+              <Image
                 src={profile.avatarUrl}
                 alt={profile.name}
                 width={248}
                 height={310}
-                fetchPriority="high"
+                priority
                 className="aspect-[4/5] w-full object-cover object-top"
               />
             </div>
@@ -78,11 +100,20 @@ export function HomePage() {
 
       {/* Featured Projects */}
       <section className="flex flex-col gap-5">
-        <div className="border-b border-[#BDC9C6] pb-3">
-          <h2 className="font-display text-[22px] font-semibold leading-[28px] tracking-[-0.015em] text-[#181C1C]">
-            Proyek Unggulan
-          </h2>
-          <p className="mt-0.5 text-[13px] text-[#3E4947]">Fokus: {profile.focus}</p>
+        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#BDC9C6] pb-3">
+          <div>
+            <h2 className="font-display text-[22px] font-semibold leading-[28px] tracking-[-0.015em] text-[#181C1C]">
+              Proyek Unggulan
+            </h2>
+            <p className="mt-0.5 text-[13px] text-[#3E4947]">Fokus: {profile.focus}</p>
+          </div>
+          <Link
+            to="/projects"
+            className="inline-flex min-h-[36px] items-center gap-1 font-mono text-[12px] leading-[16px] text-[#005C55] underline underline-offset-4 transition-colors duration-150 hover:text-[#0F766E] sm:min-h-0"
+          >
+            <span>Lihat direktori proyek</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">

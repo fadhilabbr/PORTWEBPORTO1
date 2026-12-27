@@ -6,6 +6,7 @@ import {
   type ProjectCategory,
 } from '../../../domain/entities/project'
 import { BriefcaseIcon, CloseIcon, FolderIcon, UserIcon } from '../Icons'
+import { Image } from '../Image'
 import { QuickContactCard } from './QuickContactCard'
 
 interface SidebarProps {
@@ -40,11 +41,12 @@ export function Sidebar({
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-3.5">
           {!isHome && (
-            <img
+            <Image
               src={profile.avatarUrl}
               alt={profile.name}
               width={48}
               height={48}
+              priority
               className="size-12 shrink-0 rounded-full border border-[#BDC9C6] object-cover object-top"
             />
           )}

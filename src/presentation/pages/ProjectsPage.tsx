@@ -29,7 +29,7 @@ export function ProjectsPage({ category }: ProjectsPageProps) {
 
       <div className="flex flex-col gap-1">
         <h1 className="font-display text-[28px] font-bold leading-[34px] tracking-[-0.02em] text-[#181C1C]">
-          Semua Proyek
+          {category ? `Proyek ${CATEGORY_LABELS[category]}` : 'Semua Proyek'}
         </h1>
         <p className="max-w-prose text-[14px] leading-[22px] text-[#3E4947]">
           Kumpulan karya pengembangan web, robotika, dan sistem UAV yang pernah saya

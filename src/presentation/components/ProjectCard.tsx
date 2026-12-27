@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { CATEGORY_LABELS, type Project } from '../../domain/entities/project'
+import { Image } from './Image'
 
 interface ProjectCardProps {
   project: Project
@@ -22,12 +23,12 @@ export function ProjectCard({
           params={{ slug: project.slug }}
           className="block overflow-hidden border-b border-[#BDC9C6] bg-[#E1EEEA]"
         >
-          <img
+          <Image
             src={project.image}
             alt={project.title}
             width={640}
             height={360}
-            loading={eager ? 'eager' : 'lazy'}
+            priority={eager}
             className="aspect-video w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
           />
         </Link>

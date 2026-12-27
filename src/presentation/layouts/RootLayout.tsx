@@ -50,7 +50,7 @@ export function RootLayout() {
       </MobileDrawer>
 
       <div className="flex flex-1 flex-col lg:flex-row">
-        <aside className="hidden w-[300px] shrink-0 flex-col border-r border-[#BDC9C6] bg-[#F1F4F3] p-6 lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:overscroll-contain xl:w-[320px]">
+        <aside className="hidden w-[300px] shrink-0 flex-col border-r border-[#BDC9C6] bg-[#F1F4F3] p-6 pb-8 lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:overscroll-contain xl:w-[320px]">
           <Sidebar
             profile={profile}
             featuredProjects={featuredProjects}
@@ -68,11 +68,46 @@ export function RootLayout() {
             <Outlet />
           </div>
 
-          <footer className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-[#BDC9C6] pt-4 font-mono text-[12px] tabular-nums leading-[16px] text-[#3E4947]">
-            <span>
-              © {currentYear} {profile.name}
-            </span>
-            <span>Universitas Brawijaya · Malang</span>
+          <footer className="flex w-full flex-col gap-3 border-t border-[#BDC9C6] pt-4 font-mono text-[12px] tabular-nums leading-[16px] text-[#3E4947] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>
+                © {currentYear} {profile.name}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>Universitas Brawijaya, Malang</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex min-h-[36px] items-center text-[#005C55] underline underline-offset-4 transition-colors duration-150 hover:text-[#0F766E] sm:min-h-0"
+              >
+                Email
+              </a>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href={profile.cvUrl}
+                download="CV_ATS_Rifqi_Fadhil_Abrar.pdf"
+                className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
+              >
+                Unduh CV
+              </a>
+            </div>
           </footer>
         </main>
       </div>

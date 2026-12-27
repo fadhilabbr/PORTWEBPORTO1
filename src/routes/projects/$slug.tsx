@@ -20,7 +20,7 @@ export const Route = createFileRoute('/projects/$slug')({
   notFoundComponent: () => (
     <NotFoundState
       title="Proyek tidak ditemukan"
-      description="Slug proyek yang diminta tidak ada dalam daftar."
+      description="Proyek yang Anda cari tidak tersedia atau tautannya sudah berubah."
       ctaLabel="Lihat semua proyek"
       ctaTo="/projects"
     />
