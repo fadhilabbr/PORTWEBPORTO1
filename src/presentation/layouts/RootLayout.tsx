@@ -1,0 +1,75 @@
+import { useState } from 'react'
+import { Outlet, useLocation } from '@tanstack/react-router'
+import { portfolioUseCases } from '../../composition/container'
+import { AppHeader } from '../components/layout/AppHeader'
+import { MobileDrawer } from '../components/layout/MobileDrawer'
+import { Sidebar } from '../components/layout/Sidebar'
+
+export function RootLayout() {
+  const profile = portfolioUseCases.getProfile()
+  const featuredProjects = portfolioUseCases.getFeaturedProjects()
+  const totalProjects = portfolioUseCases.getProjects().length
+
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+  const currentYear = new Date().getFullYear()
+
+  const closeMenu = () => setMenuOpen(false)
+
+  return (
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#181C1C]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-[6px] focus:bg-[#005C55] focus:px-4 focus:py-2 focus:font-mono focus:text-[13px] focus:text-white"
+      >
+        Lewati ke konten utama
+      </a>
+
+      <AppHeader
+        profile={profile}
+        menuOpen={menuOpen}
+        onOpenMenu={() => setMenuOpen(true)}
+        onNavigateHome={closeMenu}
+      />
+
+      <MobileDrawer open={menuOpen} onClose={closeMenu}>
+        <Sidebar
+          profile={profile}
+          featuredProjects={featuredProjects}
+          totalProjects={totalProjects}
+          isHome={isHome}
+          onNavigate={closeMenu}
+          onCloseMobile={closeMenu}
+        />
+      </MobileDrawer>
+
+      <div className="flex flex-1 flex-col lg:flex-row">
+        <aside className="hidden w-[300px] shrink-0 flex-col border-r border-[#BDC9C6] bg-[#F1F4F3] p-6 lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)] lg:overflow-y-auto lg:overscroll-contain xl:w-[320px]">
+          <Sidebar
+            profile={profile}
+            featuredProjects={featuredProjects}
+            totalProjects={totalProjects}
+            isHome={isHome}
+          />
+        </aside>
+
+        <main
+          id="main-content"
+          className="flex min-h-[calc(100vh-4rem)] min-w-0 flex-1 flex-col justify-between gap-12 scroll-mt-16 bg-white px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-8 lg:px-10 xl:px-12"
+        >
+          <div className="w-full">
+            <Outlet />
+          </div>
+
+          <footer className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-[#BDC9C6] pt-4 font-mono text-[12px] tabular-nums leading-[16px] text-[#3E4947]">
+            <span>
+              © {currentYear} {profile.name}
+            </span>
+            <span>Universitas Brawijaya · Malang</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+  )
+}

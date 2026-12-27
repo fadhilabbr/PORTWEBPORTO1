@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { CATEGORY_LABELS, type Project } from '../data/projects'
+import { CATEGORY_LABELS, type Project } from '../../domain/entities/project'
 
 interface ProjectCardProps {
   project: Project
