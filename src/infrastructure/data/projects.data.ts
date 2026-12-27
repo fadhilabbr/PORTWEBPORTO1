@@ -3,37 +3,37 @@ import type { Project } from '../../domain/entities/project'
 export const projectsData: Project[] = [
   {
     slug: 'sge-filkom-ub-2026',
-    title: 'SGE FILKOM UB 2026 Official Website',
+    title: 'Situs Resmi SGE FILKOM UB 2026',
     shortTitle: 'SGE FILKOM UB',
     tagline:
-      'Official web platform and interactive event ecosystem for SGE FILKOM UB 2026',
+      'Platform web resmi dan ekosistem acara interaktif untuk SGE FILKOM UB 2026',
     summary:
-      'Developed the SGE FILKOM UB 2026 website by implementing UI designs, building interactive features, and optimizing responsive layouts for cross-device consistency.',
+      'Mengembangkan situs web SGE FILKOM UB 2026 dengan mengimplementasikan desain UI, membangun fitur interaktif, dan mengoptimalkan tata letak responsif di berbagai perangkat.',
     overview:
-      'A comprehensive digital platform engineered for SGE FILKOM UB 2026, delivering high performance, responsive layouts, and interactive student engagement features.',
+      'Platform digital komprehensif yang dirancang untuk SGE FILKOM UB 2026 dengan performa cepat, tata letak responsif, dan fitur interaksi mahasiswa.',
     problem:
-      'The event required a modern, accessible, and fast-loading web platform to manage event information, schedules, and participant interaction smoothly across mobile and desktop devices.',
+      'Acara membutuhkan platform web modern, aksesibel, dan cepat dimuat untuk mengelola informasi acara, jadwal, serta interaksi peserta secara mulus di perangkat mobile maupun desktop.',
     solution:
-      'Implemented a clean Next.js and React frontend architecture with Tailwind CSS, ensuring pixel-perfect UI execution, fast navigation, and robust responsiveness.',
+      'Menerapkan arsitektur frontend Next.js dan React dengan Tailwind CSS, memastikan eksekusi UI yang presisi, navigasi cepat, serta responsivitas yang stabil.',
     result:
-      'Successfully launched the official website supporting SGE FILKOM UB 2026 activities with reliable user experience.',
+      'Situs resmi berhasil diluncurkan untuk mendukung rangkaian kegiatan SGE FILKOM UB 2026 dengan pengalaman pengguna yang andal.',
     category: 'web',
-    categoryLabel: 'WEB APP',
+    categoryLabel: 'APLIKASI WEB',
     tag: 'Next.js',
     year: '2026',
     image: '/uploads/bem--1791361931453.jpg',
     techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'UI/UX'],
     contributions: [
-      'Built and implemented responsive user interface components according to Figma design specifications.',
-      'Engineered interactive client-side features and event information modules.',
-      'Optimized layout performance and cross-device visual consistency.',
-      'Collaborated actively with the IT Solution team to deploy a production-ready website.',
+      'Membangun komponen antarmuka responsif sesuai spesifikasi desain di Figma.',
+      'Mengembangkan fitur interaktif sisi klien dan modul informasi acara.',
+      'Mengoptimalkan performa tata letak serta konsistensi visual lintas perangkat.',
+      'Berkolaborasi aktif dengan tim IT Solution hingga rilis ke produksi.',
     ],
     keyFeatures: [
-      'Responsive cross-device layout optimized for mobile and desktop',
-      'Interactive event schedule and dynamic informational sections',
-      'Modern dark/light technical aesthetic with accessible contrast',
-      'Fast page load times with Next.js component optimization',
+      'Tata letak responsif untuk perangkat mobile dan desktop',
+      'Jadwal acara interaktif dan bagian informasi dinamis',
+      'Tampilan teknis bersih dengan kontras warna aksesibel',
+      'Waktu muat cepat melalui optimasi komponen Next.js',
     ],
     featured: true,
     order: 0,
@@ -42,35 +42,35 @@ export const projectsData: Project[] = [
   },
   {
     slug: 'pkkmb-startup-academy-filkom-2026',
-    title: 'PKKMB & Startup Academy FILKOM UB Platform',
+    title: 'Platform PKKMB & Startup Academy FILKOM UB',
     shortTitle: 'PKKMB & Startup',
     tagline:
-      'Digital onboarding and event system for incoming faculty students & startup academy',
+      'Sistem orientasi dan acara digital untuk mahasiswa baru serta startup academy',
     summary:
-      'Developed and implemented responsive user interfaces for the event platform. Integrated website features and collaborated with the PIT team for a seamless user experience.',
+      'Mengembangkan dan mengimplementasikan antarmuka pengguna responsif untuk platform acara. Mengintegrasikan fitur situs dan berkolaborasi bersama tim PIT.',
     overview:
-      'Digital platform for PKKMB & Startup Academy FILKOM UB 2026, facilitating event announcements, interactive modules, and participant onboarding.',
+      'Platform digital untuk PKKMB & Startup Academy FILKOM UB 2026 yang memfasilitasi pengumuman acara, modul interaktif, dan proses orientasi peserta.',
     problem:
-      'Providing thousands of incoming freshmen with an intuitive, reliable digital platform that delivers essential orientation content and event milestones.',
+      'Menyediakan platform digital yang intuitif dan andal bagi ribuan mahasiswa baru untuk mengakses materi orientasi serta informasi tahapan acara.',
     solution:
-      'Built clean, responsive React interfaces with TypeScript, modular component structure, and seamless feature integration.',
+      'Membangun antarmuka React yang bersih dan responsif dengan TypeScript, struktur komponen modular, serta integrasi fitur yang rapi.',
     result:
-      'Delivered a dependable digital platform for thousands of faculty participants during the 2026 onboarding season.',
+      'Menghadirkan platform digital yang stabil bagi ribuan peserta fakultas selama masa orientasi tahun 2026.',
     category: 'web',
-    categoryLabel: 'WEB APP',
+    categoryLabel: 'APLIKASI WEB',
     tag: 'React',
     year: '2026',
     image: '/uploads/screenshot-2026-10-06-231956-1791361954775.png',
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Frontend Architecture'],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Arsitektur Frontend'],
     contributions: [
-      'Developed responsive frontend UI for participant registration and event information.',
-      'Integrated website features and user interaction workflows.',
-      'Collaborated with the PIT organizational team to deliver on-time milestones.',
+      'Mengembangkan UI frontend responsif untuk registrasi peserta dan informasi acara.',
+      'Mengintegrasikan fitur situs web dan alur interaksi pengguna.',
+      'Berkolaborasi dengan tim organisasi PIT untuk memenuhi target tepat waktu.',
     ],
     keyFeatures: [
-      'Mobile-friendly interface built for high traffic usage',
-      'Clear visual hierarchy and intuitive event navigation',
-      'Modular and maintainable TypeScript component codebase',
+      'Antarmuka ramah perangkat mobile untuk trafik pengunjung tinggi',
+      'Hierarki visual jelas dan navigasi acara intuitif',
+      'Basis kode komponen TypeScript modular dan mudah dirawat',
     ],
     featured: true,
     order: 1,
@@ -79,41 +79,41 @@ export const projectsData: Project[] = [
   },
   {
     slug: 'ktri-td-2026-robotics-uav',
-    title: 'KTRI TD 2026 Robotic & UAV System',
+    title: 'Sistem Robotika & UAV KTRI TD 2026',
     shortTitle: 'KTRI TD 2026 UAV',
     tagline:
-      '2nd Place winning national robotics & UAV system at KTRI TD 2026 IKN',
+      'Sistem robotika dan UAV peraih Juara 2 nasional di KTRI TD 2026 IKN',
     summary:
-      'Contributed to the development and implementation of advanced robotic and UAV electrical systems, component integration, and telemetry control.',
+      'Berkontribusi dalam pengembangan sistem kelistrikan robotika dan UAV, integrasi komponen, serta kendali telemetri.',
     overview:
-      'A competitive robotics and UAV engineering project developed for the KTRI TD 2026 competition at Ibu Kota Nusantara (IKN), securing 2nd Place nationally.',
+      'Proyek rekayasa robotika dan UAV kompetitif untuk ajang KTRI TD 2026 di Ibu Kota Nusantara (IKN) yang berhasil meraih Juara 2 tingkat nasional.',
     problem:
-      'Designing high-reliability electrical systems and component wiring capable of handling demanding operational loads, vibration, and precise telemetry under competition conditions.',
+      'Merancang sistem kelistrikan dan pengkabelan komponen berkeandalan tinggi yang tahan beban operasional, getaran, dan kebutuhan telemetri presisi saat kompetisi.',
     solution:
-      'Engineered structured electrical wiring, integrated power distribution and control components, and implemented rigorous electrical troubleshooting protocols.',
+      'Membangun jalur pengkabelan terstruktur, mengintegrasikan distribusi daya dan komponen kontrol, serta menerapkan protokol penanganan gangguan elektrikal.',
     result:
-      'Achieved 2nd Place at KTRI TD 2026 IKN, validating system design and electrical reliability at the national competition level.',
+      'Meraih Juara 2 di KTRI TD 2026 IKN sebagai bukti keandalan desain dan sistem kelistrikan di tingkat nasional.',
     category: 'hardware',
-    categoryLabel: 'ROBOTICS / UAV',
+    categoryLabel: 'ROBOTIKA / UAV',
     tag: 'Python',
     year: '2026',
     image: '/uploads/screenshot-2026-10-06-232210-1791361963602.png',
     techStack: [
       'Python',
-      'Robotics',
-      'UAV Systems',
-      'Electrical Wiring',
+      'Robotika',
+      'Sistem UAV',
+      'Pengkabelan Elektrikal',
       'Troubleshooting',
     ],
     contributions: [
-      'Designed and executed electrical wiring and component integration across the robotic platform.',
-      'Conducted electrical troubleshooting and power reliability testing during system integration.',
-      'Collaborated with the multidisciplinary robotics team to optimize system performance for competition trials.',
+      'Merancang dan mengerjakan pengkabelan serta integrasi komponen pada platform robot.',
+      'Melakukan pengujian keandalan daya dan penanganan gangguan selama integrasi sistem.',
+      'Berkolaborasi dengan tim robotika multidisiplin untuk mengoptimalkan performa saat uji coba.',
     ],
     keyFeatures: [
-      'Custom electrical power distribution and robust wiring harness',
-      'Integrated telemetry sensors and controller hardware',
-      'High reliability and rapid troubleshooting during field operations',
+      'Distribusi daya elektrikal kustom dengan jalur kabel terstruktur',
+      'Integrasi sensor telemetri dan perangkat keras kontroler',
+      'Keandalan tinggi dan kemudahan troubleshooting saat operasi lapangan',
     ],
     featured: true,
     order: 2,

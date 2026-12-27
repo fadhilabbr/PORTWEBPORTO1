@@ -16,8 +16,8 @@ export function HomePage() {
           <span>{profile.based}</span>
         </div>
 
-        <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-start sm:justify-between lg:gap-10">
-          <div className="flex max-w-3xl flex-1 flex-col gap-4">
+        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1fr)_224px] lg:grid-cols-[minmax(0,1fr)_248px] lg:gap-12">
+          <div className="flex max-w-3xl flex-col gap-4">
             <p className="font-mono text-[12px] leading-[16px] text-[#005C55]">
               {profile.role}
             </p>
@@ -55,14 +55,24 @@ export function HomePage() {
             </div>
           </div>
 
-          <img
-            src={profile.avatarUrl}
-            alt={profile.name}
-            width={176}
-            height={176}
-            fetchPriority="high"
-            className="size-28 shrink-0 rounded-[12px] border border-[#BDC9C6] object-cover object-top sm:size-40 lg:size-44"
-          />
+          <figure className="w-full max-w-[248px] justify-self-start overflow-hidden rounded-[14px] border border-[#BDC9C6] bg-[#F1F4F3] p-2.5 md:justify-self-end">
+            <div className="overflow-hidden rounded-[4px] border border-[#BDC9C6] bg-[#E1EEEA]">
+              <img
+                src={profile.avatarUrl}
+                alt={profile.name}
+                width={248}
+                height={310}
+                fetchPriority="high"
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
+            </div>
+            <figcaption className="flex items-center justify-between gap-2 px-1 pb-0.5 pt-2.5 font-mono text-[11px] leading-[14px]">
+              <span className="truncate font-medium text-[#181C1C]">
+                Universitas Brawijaya
+              </span>
+              <span className="shrink-0 tabular-nums text-[#005C55]">IF ’25</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

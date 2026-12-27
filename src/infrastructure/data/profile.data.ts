@@ -2,10 +2,10 @@ import type { ExperienceItem, ProfileInfo } from '../../domain/entities/profile'
 
 export const profileData: ProfileInfo = {
   name: 'Rifqi Fadhil Abrar',
-  role: 'Informatics Engineering Student & Frontend Developer',
-  tagline: 'Hi, I’m Rifqi Fadhil Abrar',
-  bio: 'Informatics Engineering student at Universitas Brawijaya and Frontend Developer with hands-on experience building responsive, user-friendly web applications for organizational projects. Skilled in React, Next.js, TypeScript, and Python, with additional experience in robotics, UAV systems, and data-driven technologies. Driven by curiosity and continuous learning, with a focus on turning ideas into functional solutions.',
-  focus: 'Frontend, Robotics & UAV Systems',
+  role: 'Mahasiswa Teknik Informatika & Frontend Developer',
+  tagline: 'Halo, saya Rifqi Fadhil Abrar',
+  bio: 'Mahasiswa Teknik Informatika Universitas Brawijaya sekaligus Frontend Developer yang berpengalaman membangun aplikasi web responsif dan ramah pengguna untuk kebutuhan organisasi. Terampil menggunakan React, Next.js, TypeScript, dan Python, serta memiliki pengalaman di bidang robotika, sistem UAV, dan teknologi berbasis data. Berfokus mengubah ide menjadi solusi fungsional yang rapi.',
+  focus: 'Frontend, Robotika & Sistem UAV',
   stack: ['React', 'Next.js', 'TypeScript', 'Python'],
   based: 'Lhokseumawe, Aceh / Malang, Indonesia',
   email: 'rifqifadhil502@gmail.com',
@@ -18,47 +18,47 @@ export const profileData: ProfileInfo = {
 export const experiencesData: ExperienceItem[] = [
   {
     id: 'exp-1',
-    period: 'Feb 2026 — Present',
-    subtitle: 'SGE FILKOM UB 2026 • Malang',
-    role: 'Staff of IT Solution (Frontend Developer)',
+    period: 'Feb 2026 — Sekarang',
+    subtitle: 'SGE FILKOM UB 2026 · Malang',
+    role: 'Staf IT Solution (Frontend Developer)',
     description:
-      'Developed the SGE FILKOM UB 2026 website by implementing UI designs and building interactive features. Optimized responsive layouts for a consistent experience across devices and collaborated with the IT Solution team.',
+      'Mengembangkan situs web SGE FILKOM UB 2026 dengan mengimplementasikan desain UI dan membangun fitur interaktif. Mengoptimalkan tata letak responsif agar konsisten di berbagai perangkat serta berkolaborasi dengan tim IT Solution.',
     order: 0,
   },
   {
     id: 'exp-2',
-    period: 'Feb 2026 — Present',
-    subtitle: 'ROBOTIIK FILKOM UB 2026 • Malang',
-    role: 'Staff of Atyabrama (Electrical Staff)',
+    period: 'Feb 2026 — Sekarang',
+    subtitle: 'ROBOTIIK FILKOM UB 2026 · Malang',
+    role: 'Staf Atyabrama (Elektrikal)',
     description:
-      'Supported the electrical systems of robotic projects, including wiring, component integration, and electrical troubleshooting to ensure high reliability during robot development and testing.',
+      'Mendukung sistem kelistrikan proyek robotika, meliputi pengkabelan, integrasi komponen, dan penanganan gangguan elektrikal untuk menjaga keandalan selama pengembangan dan pengujian robot.',
     order: 1,
   },
   {
     id: 'exp-3',
-    period: 'Jul 2026 — Dec 2026',
-    subtitle: 'PKKMB & Startup Academy FILKOM UB 2026 • Malang',
-    role: 'Staff of PIT (Frontend Developer)',
+    period: 'Jul 2026 — Des 2026',
+    subtitle: 'PKKMB & Startup Academy FILKOM UB 2026 · Malang',
+    role: 'Staf PIT (Frontend Developer)',
     description:
-      'Developed and implemented responsive user interfaces for the event platform. Integrated website features and collaborated with the team to deliver a functional, user-friendly digital platform.',
+      'Mengembangkan dan mengimplementasikan antarmuka pengguna responsif untuk platform acara. Mengintegrasikan fitur situs web dan berkolaborasi dengan tim demi menghadirkan platform digital yang mudah digunakan.',
     order: 2,
   },
   {
     id: 'exp-4',
     period: '2026',
-    subtitle: 'KTRI TD 2026 • IKN',
-    role: '2nd Place — Robotics & UAV Team',
+    subtitle: 'KTRI TD 2026 · IKN',
+    role: 'Juara 2 — Tim Robotika & UAV',
     description:
-      'Placed second as part of a competitive robotics team, contributing to the development and implementation of advanced robotic and UAV systems.',
+      'Meraih juara kedua bersama tim robotika kompetitif, berkontribusi dalam pengembangan dan implementasi sistem robotika serta UAV.',
     order: 3,
   },
   {
     id: 'exp-5',
-    period: 'Aug 2025 — Present',
-    subtitle: 'Universitas Brawijaya • Malang',
-    role: 'Bachelor of Informatics Engineering',
+    period: 'Agu 2025 — Sekarang',
+    subtitle: 'Universitas Brawijaya · Malang',
+    role: 'S1 Teknik Informatika',
     description:
-      'Focus areas: software development, algorithms and data structures, web development, data science, and artificial intelligence. Building technical and problem-solving skills through academic and organizational projects.',
+      'Bidang fokus: pengembangan perangkat lunak, algoritma dan struktur data, pengembangan web, sains data, serta kecerdasan buatan. Mengasah kemampuan teknis dan pemecahan masalah melalui proyek akademik maupun organisasi.',
     order: 4,
   },
 ]

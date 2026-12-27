@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Outlet, useLocation } from '@tanstack/react-router'
 import { portfolioUseCases } from '../../composition/container'
+import { PROJECT_CATEGORIES } from '../../domain/entities/project'
 import { AppHeader } from '../components/layout/AppHeader'
 import { MobileDrawer } from '../components/layout/MobileDrawer'
 import { Sidebar } from '../components/layout/Sidebar'
@@ -8,7 +9,10 @@ import { Sidebar } from '../components/layout/Sidebar'
 export function RootLayout() {
   const profile = portfolioUseCases.getProfile()
   const featuredProjects = portfolioUseCases.getFeaturedProjects()
-  const totalProjects = portfolioUseCases.getProjects().length
+  const allProjects = portfolioUseCases.getProjects()
+  const availableCategories = PROJECT_CATEGORIES.filter((category) =>
+    allProjects.some((project) => project.category === category),
+  )
 
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
@@ -37,7 +41,8 @@ export function RootLayout() {
         <Sidebar
           profile={profile}
           featuredProjects={featuredProjects}
-          totalProjects={totalProjects}
+          availableCategories={availableCategories}
+          totalProjects={allProjects.length}
           isHome={isHome}
           onNavigate={closeMenu}
           onCloseMobile={closeMenu}
@@ -49,7 +54,8 @@ export function RootLayout() {
           <Sidebar
             profile={profile}
             featuredProjects={featuredProjects}
-            totalProjects={totalProjects}
+            availableCategories={availableCategories}
+            totalProjects={allProjects.length}
             isHome={isHome}
           />
         </aside>

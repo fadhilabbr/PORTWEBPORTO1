@@ -2,8 +2,8 @@ import { Link } from '@tanstack/react-router'
 import type { ProfileInfo } from '../../../domain/entities/profile'
 import {
   CATEGORY_LABELS,
-  PROJECT_CATEGORIES,
   type Project,
+  type ProjectCategory,
 } from '../../../domain/entities/project'
 import { BriefcaseIcon, CloseIcon, FolderIcon, UserIcon } from '../Icons'
 import { QuickContactCard } from './QuickContactCard'
@@ -11,6 +11,7 @@ import { QuickContactCard } from './QuickContactCard'
 interface SidebarProps {
   profile: ProfileInfo
   featuredProjects: Project[]
+  availableCategories: ProjectCategory[]
   totalProjects: number
   isHome: boolean
   onNavigate?: () => void
@@ -28,6 +29,7 @@ const navActiveProps = {
 export function Sidebar({
   profile,
   featuredProjects,
+  availableCategories,
   totalProjects,
   isHome,
   onNavigate,
@@ -127,16 +129,16 @@ export function Sidebar({
             </Link>
 
             <div className="flex flex-wrap gap-1.5 px-1">
-              {PROJECT_CATEGORIES.map((category) => (
+              {availableCategories.map((category) => (
                 <Link
                   key={category}
                   to="/projects"
                   search={{ category }}
                   onClick={onNavigate}
-                  className="inline-flex min-h-[44px] items-center rounded-[6px] border border-[#BDC9C6] bg-white px-3 py-1.5 font-mono text-[12px] leading-[16px] text-[#3E4947] transition-[border-color,color,background-color] duration-150 ease-out hover:border-[#005C55] hover:text-[#005C55] lg:min-h-[30px] lg:px-2.5 lg:py-1 lg:text-[11px]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#BDC9C6] bg-white px-3 py-1.5 font-mono text-[12px] leading-[16px] text-[#3E4947] transition-[border-color,color,background-color] duration-150 ease-out hover:border-[#005C55] hover:text-[#005C55] lg:min-h-[30px] lg:min-w-0 lg:px-2.5 lg:py-1 lg:text-[11px]"
                   activeProps={{
                     className:
-                      'inline-flex min-h-[44px] items-center rounded-[6px] border border-[#005C55] bg-[#005C55] px-3 py-1.5 font-mono text-[12px] leading-[16px] text-white lg:min-h-[30px] lg:px-2.5 lg:py-1 lg:text-[11px]',
+                      'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#005C55] bg-[#005C55] px-3 py-1.5 font-mono text-[12px] leading-[16px] text-white lg:min-h-[30px] lg:min-w-0 lg:px-2.5 lg:py-1 lg:text-[11px]',
                   }}
                 >
                   {CATEGORY_LABELS[category]}

@@ -60,35 +60,35 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
         </figcaption>
       </figure>
 
-      {/* Overview */}
+      {/* Ringkasan */}
       <section className="flex flex-col gap-2">
-        <h2 className="font-mono text-[13px] font-medium text-[#3E4947]">Overview</h2>
+        <h2 className="font-mono text-[13px] font-medium text-[#3E4947]">Ringkasan</h2>
         <p className="max-w-prose text-[14px] leading-[23px] text-[#181C1C]">
           {project.overview}
         </p>
       </section>
 
-      {/* Problem & Solution */}
+      {/* Masalah & Solusi */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-[12px] border border-[#BDC9C6] bg-[#F1F4F3] p-5">
-          <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Problem</h2>
+          <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Masalah</h2>
           <p className="mt-2 text-[14px] leading-[22px] text-[#3E4947]">
             {project.problem}
           </p>
         </div>
         <div className="rounded-[12px] border border-[#BDC9C6] bg-[#F1F4F3] p-5">
-          <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Solution</h2>
+          <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Solusi</h2>
           <p className="mt-2 text-[14px] leading-[22px] text-[#3E4947]">
             {project.solution}
           </p>
         </div>
       </section>
 
-      {/* Contribution & Key Features */}
+      {/* Kontribusi & Fitur Utama */}
       <section className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <h2 className="font-mono text-[13px] font-medium text-[#3E4947]">
-            My contribution
+            Kontribusi saya
           </h2>
           <ul className="list-disc space-y-1.5 pl-5 text-[14px] leading-[22px] text-[#181C1C]">
             {project.contributions.map((item) => (
@@ -99,7 +99,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
         <div className="flex flex-col gap-2">
           <h2 className="font-mono text-[13px] font-medium text-[#3E4947]">
-            Key features
+            Fitur utama
           </h2>
           <ul className="list-disc space-y-1.5 pl-5 text-[14px] leading-[22px] text-[#181C1C]">
             {project.keyFeatures.map((item) => (
@@ -109,9 +109,9 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
         </div>
       </section>
 
-      {/* Result */}
+      {/* Hasil */}
       <section className="rounded-[12px] border border-[#005C55]/30 bg-[#E1EEEA]/50 p-5">
-        <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Result</h2>
+        <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Hasil</h2>
         <p className="mt-1.5 text-[14px] leading-[22px] text-[#181C1C]">
           {project.result}
         </p>
@@ -149,7 +149,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[#0F766E] sm:min-h-0"
               >
-                Live Site ↗
+                Situs Langsung ↗
               </a>
             )}
           </div>

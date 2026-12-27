@@ -12,6 +12,10 @@ interface ProjectsPageProps {
 }
 
 export function ProjectsPage({ category }: ProjectsPageProps) {
+  const allProjects = portfolioUseCases.getProjects()
+  const availableCategories = PROJECT_CATEGORIES.filter((item) =>
+    allProjects.some((project) => project.category === item),
+  )
   const filteredProjects = portfolioUseCases.getProjects(category)
 
   return (
@@ -28,8 +32,8 @@ export function ProjectsPage({ category }: ProjectsPageProps) {
           Semua Proyek
         </h1>
         <p className="max-w-prose text-[14px] leading-[22px] text-[#3E4947]">
-          Kumpulan proyek lintas disiplin. Filter kategori tersinkronisasi dengan
-          parameter URL.
+          Kumpulan karya pengembangan web, robotika, dan sistem UAV yang pernah saya
+          kerjakan. Pilih kategori untuk menelusuri proyek yang relevan.
         </p>
       </div>
 
@@ -46,7 +50,7 @@ export function ProjectsPage({ category }: ProjectsPageProps) {
           Semua
         </Link>
 
-        {PROJECT_CATEGORIES.map((item) => {
+        {availableCategories.map((item) => {
           const isActive = category === item
 
           return (
@@ -54,7 +58,7 @@ export function ProjectsPage({ category }: ProjectsPageProps) {
               key={item}
               to="/projects"
               search={{ category: item }}
-              className={`inline-flex min-h-[44px] items-center rounded-[6px] border px-3.5 py-2 font-mono text-[12px] leading-[16px] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] sm:min-h-[34px] sm:py-1.5 ${
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border px-3.5 py-2 font-mono text-[12px] leading-[16px] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] sm:min-h-[34px] sm:min-w-0 sm:py-1.5 ${
                 isActive
                   ? 'border-[#005C55] bg-[#005C55] text-white'
                   : 'border-[#BDC9C6] bg-white text-[#3E4947] hover:border-[#005C55] hover:text-[#005C55]'
