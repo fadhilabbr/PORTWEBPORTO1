@@ -5,6 +5,7 @@ import { PROJECT_CATEGORIES } from '../../domain/entities/project'
 import { AppHeader } from '../components/layout/AppHeader'
 import { MobileDrawer } from '../components/layout/MobileDrawer'
 import { Sidebar } from '../components/layout/Sidebar'
+import { ToastProvider } from '../context/ToastProvider'
 
 export function RootLayout() {
   const profile = portfolioUseCases.getProfile()
@@ -22,7 +23,8 @@ export function RootLayout() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#181C1C]">
+    <ToastProvider>
+      <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#181C1C]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-[6px] focus:bg-[#005C55] focus:px-4 focus:py-2 focus:font-mono focus:text-[13px] focus:text-white"
@@ -101,6 +103,14 @@ export function RootLayout() {
                 LinkedIn ↗
               </a>
               <a
+                href={profile.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
+              >
+                Instagram ↗
+              </a>
+              <a
                 href={profile.cvUrl}
                 download="CV_ATS_Rifqi_Fadhil_Abrar.pdf"
                 className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
@@ -112,5 +122,6 @@ export function RootLayout() {
         </main>
       </div>
     </div>
+    </ToastProvider>
   )
 }

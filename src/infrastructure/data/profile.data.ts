@@ -11,6 +11,7 @@ export const profileData: ProfileInfo = {
   email: 'rifqifadhil502@gmail.com',
   githubUrl: 'https://github.com/fadhilabbr',
   linkedinUrl: 'https://linkedin.com/in/rifqifadhila',
+  instagramUrl: 'https://instagram.com/rifqifadhil21_',
   avatarUrl: '/uploads/dsc04128--1--1791296016028.jpg',
   cvUrl: '/CV_ATS_Rifqi_Fadhil_Abrar.pdf',
 }

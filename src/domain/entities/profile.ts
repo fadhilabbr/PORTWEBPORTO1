@@ -9,6 +9,7 @@ export interface ProfileInfo {
   email: string
   githubUrl: string
   linkedinUrl: string
+  instagramUrl: string
   avatarUrl: string
   cvUrl: string
 }

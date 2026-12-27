@@ -13,7 +13,7 @@ export function useCopyToClipboard(resetDelayMs = 2000) {
   }, [])
 
   const copy = useCallback(
-    async (text: string) => {
+    async (text: string): Promise<boolean> => {
       try {
         await navigator.clipboard.writeText(text)
         setCopied(true)
@@ -24,8 +24,10 @@ export function useCopyToClipboard(resetDelayMs = 2000) {
           setCopied(false)
           timeoutRef.current = null
         }, resetDelayMs)
+        return true
       } catch {
         setCopied(false)
+        return false
       }
     },
     [resetDelayMs],

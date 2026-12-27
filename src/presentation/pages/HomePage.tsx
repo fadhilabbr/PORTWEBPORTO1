@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { portfolioUseCases } from '../../composition/container'
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard'
+import { useToast } from '../hooks/useToast'
 import { CheckIcon, CopyIcon } from '../components/Icons'
 import { Image } from '../components/Image'
 import { ProjectCard } from '../components/ProjectCard'
@@ -10,6 +11,16 @@ export function HomePage() {
   const featuredProjects = portfolioUseCases.getFeaturedProjects()
   const experiences = portfolioUseCases.getExperiences()
   const { copied, copy } = useCopyToClipboard()
+  const toast = useToast()
+
+  const handleCopyEmail = async () => {
+    const ok = await copy(profile.email)
+    if (ok) {
+      toast.success('Alamat email berhasil disalin.')
+    } else {
+      toast.error('Gagal menyalin email. Silakan salin secara manual.')
+    }
+  }
 
   return (
     <div className="flex flex-col gap-12">
@@ -59,7 +70,7 @@ export function HomePage() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => copy(profile.email)}
+                  onClick={handleCopyEmail}
                   aria-label={copied ? 'Email tersalin' : 'Salin alamat email'}
                   title={copied ? 'Email tersalin' : 'Salin alamat email'}
                   className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#BDC9C6] bg-[#F1F4F3] text-[#3E4947] transition-[border-color,color,transform] duration-150 ease-out hover:border-[#005C55] hover:text-[#005C55] active:scale-[0.94] sm:min-h-[34px] sm:min-w-[34px]"
