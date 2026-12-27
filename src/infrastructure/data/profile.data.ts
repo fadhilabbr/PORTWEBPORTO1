@@ -23,7 +23,7 @@ export const experiencesData: ExperienceItem[] = [
     subtitle: 'SGE FILKOM UB 2026 · Malang',
     role: 'Staf IT Solution (Frontend Developer)',
     description:
-      'Mengembangkan situs web SGE FILKOM UB 2026 dengan mengimplementasikan desain UI dan membangun fitur interaktif. Mengoptimalkan tata letak responsif agar konsisten di berbagai perangkat serta berkolaborasi dengan tim IT Solution.',
+      'Mengembangkan fitur MVP situs resmi SGE FILKOM UB 2026, meliputi halaman detail organisasi, info kabinet, berita, serta open registration kepanitiaan yang mendukung 21 pendaftaran dalam 1 periode.',
     order: 0,
   },
   {
@@ -41,7 +41,7 @@ export const experiencesData: ExperienceItem[] = [
     subtitle: 'PKKMB & Startup Academy FILKOM UB 2026 · Malang',
     role: 'Staf PIT (Frontend Developer)',
     description:
-      'Mengembangkan dan mengimplementasikan antarmuka pengguna responsif untuk platform acara. Mengintegrasikan fitur situs web dan berkolaborasi dengan tim demi menghadirkan platform digital yang mudah digunakan.',
+      'Membangun antarmuka platform orientasi SIMABA untuk 900+ mahasiswa baru, mencakup penugasan dan absensi peserta serta panel panitia untuk melihat data mahasiswa, membuat penugasan, dan penilaian.',
     order: 2,
   },
   {
