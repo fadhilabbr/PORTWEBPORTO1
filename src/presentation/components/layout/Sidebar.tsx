@@ -20,12 +20,28 @@ interface SidebarProps {
   onCloseMobile?: () => void
 }
 
-const navItemClass =
-  'flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[6px] border border-transparent px-3.5 py-2 text-left text-[14px] leading-[20px] text-[#3E4947] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-[#EBEFED] hover:text-[#181C1C] active:scale-[0.99] lg:min-h-[38px]'
+const navItemBaseClass =
+  'flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[6px] border px-3.5 py-2 text-left text-[14px] leading-[20px] transition-[background-color,border-color,color] duration-150 ease-out lg:min-h-[38px]'
+
+const navInactiveProps = {
+  className:
+    'border-transparent text-[#3E4947] hover:bg-[#EBEFED] hover:text-[#181C1C]',
+}
 
 const navActiveProps = {
+  className: 'border-[#005C55] bg-white font-semibold text-[#181C1C]',
+}
+
+const categoryPillBaseClass =
+  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border px-3 py-1.5 font-mono text-[12px] leading-[16px] transition-[border-color,color,background-color] duration-150 ease-out lg:min-h-[30px] lg:min-w-0 lg:px-2.5 lg:py-1 lg:text-[11px]'
+
+const categoryPillInactiveProps = {
   className:
-    'flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[6px] border border-[#005C55] bg-white px-3.5 py-2 text-left text-[14px] font-semibold leading-[20px] text-[#181C1C] transition-[background-color,border-color,color] duration-150 ease-out lg:min-h-[38px]',
+    'border-[#BDC9C6] bg-white text-[#3E4947] hover:border-[#005C55] hover:text-[#005C55]',
+}
+
+const categoryPillActiveProps = {
+  className: 'border-[#005C55] bg-[#005C55] text-white',
 }
 
 export function Sidebar({
@@ -81,10 +97,13 @@ export function Sidebar({
             to="/"
             onClick={onNavigate}
             activeOptions={{ exact: true }}
-            className="flex min-h-[44px] w-full items-center gap-2 rounded-[6px] border border-transparent px-3.5 py-2 text-left text-[15px] font-semibold leading-[22px] text-[#3E4947] transition-[background-color,border-color,color,transform] duration-150 ease-out hover:bg-[#EBEFED] hover:text-[#181C1C] active:scale-[0.99] lg:min-h-[40px]"
-            activeProps={{
+            className="flex min-h-[44px] w-full items-center gap-2 rounded-[6px] border px-3.5 py-2 text-left text-[15px] font-semibold leading-[22px] transition-[background-color,border-color,color] duration-150 ease-out lg:min-h-[40px]"
+            inactiveProps={{
               className:
-                'flex min-h-[44px] w-full items-center gap-2 rounded-[6px] border border-[#005C55] bg-white px-3.5 py-2 text-left text-[15px] font-semibold leading-[22px] text-[#181C1C] transition-[background-color,border-color,color] duration-150 ease-out lg:min-h-[40px]',
+                'border-transparent text-[#3E4947] hover:bg-[#EBEFED] hover:text-[#181C1C]',
+            }}
+            activeProps={{
+              className: 'border-[#005C55] bg-white text-[#181C1C]',
             }}
           >
             <UserIcon className="size-4 shrink-0 text-[#005C55]" />
@@ -103,7 +122,8 @@ export function Sidebar({
                 to="/projects/$slug"
                 params={{ slug: project.slug }}
                 onClick={onNavigate}
-                className={navItemClass}
+                className={navItemBaseClass}
+                inactiveProps={navInactiveProps}
                 activeProps={navActiveProps}
               >
                 <span className="min-w-0 truncate">{project.shortTitle}</span>
@@ -124,7 +144,8 @@ export function Sidebar({
               to="/projects"
               onClick={onNavigate}
               activeOptions={{ exact: true, includeSearch: true }}
-              className={navItemClass}
+              className={navItemBaseClass}
+              inactiveProps={navInactiveProps}
               activeProps={navActiveProps}
             >
               <span>{t.sidebar.allProjects}</span>
@@ -140,11 +161,10 @@ export function Sidebar({
                   to="/projects"
                   search={{ category }}
                   onClick={onNavigate}
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#BDC9C6] bg-white px-3 py-1.5 font-mono text-[12px] leading-[16px] text-[#3E4947] transition-[border-color,color,background-color] duration-150 ease-out hover:border-[#005C55] hover:text-[#005C55] lg:min-h-[30px] lg:min-w-0 lg:px-2.5 lg:py-1 lg:text-[11px]"
-                  activeProps={{
-                    className:
-                      'inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#005C55] bg-[#005C55] px-3 py-1.5 font-mono text-[12px] leading-[16px] text-white lg:min-h-[30px] lg:min-w-0 lg:px-2.5 lg:py-1 lg:text-[11px]',
-                  }}
+                  activeOptions={{ exact: true, includeSearch: true }}
+                  className={categoryPillBaseClass}
+                  inactiveProps={categoryPillInactiveProps}
+                  activeProps={categoryPillActiveProps}
                 >
                   {CATEGORY_LABELS[category]}
                 </Link>
