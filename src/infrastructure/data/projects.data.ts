@@ -203,4 +203,42 @@ export const projectsData: Project[] = [
     repoUrl: 'https://github.com/fadhilabbr/UBParkir',
     liveUrl: 'https://ubparkir.vercel.app/',
   },
+  {
+    slug: 'saling-jaga-warga-filkom-ub-2026',
+    title: 'Saling Jaga Warga (SJW) FILKOM UB 2026',
+    shortTitle: 'SJW FILKOM UB',
+    tagline:
+      'Platform layanan kesehatan mental, konseling, dan ruang aman mahasiswa FILKOM UB oleh SGE FILKOM UB 2026',
+    summary:
+      'Berperan sebagai Front-end Developer dalam membangun antarmuka platform Saling Jaga Warga (SJW) FILKOM UB untuk layanan konseling, Whisper Wall, Hope Corner, artikel, dan buku saku mahasiswa.',
+    overview:
+      'Platform resmi Saling Jaga Warga (SJW) di bawah naungan SGE FILKOM UB 2026 (Social Equity and Environment bersama Biro IT Solutions) yang menghadirkan akses konseling, ruang berbagi anonim, pesan penyemangat, serta edukasi kesehatan mental bagi mahasiswa FILKOM UB.',
+    problem:
+      'Mahasiswa membutuhkan kanal yang aman, ramah, dan mudah diakses untuk mencari dukungan kesehatan mental, mendaftar konseling tanpa rasa sungkan, serta berbagi cerita atau harapan bersama sesama civitas akademika.',
+    solution:
+      'Membangun antarmuka web responsif yang terhubung ke REST API dengan alur layanan terstruktur—mencakup pilihan konseling (Konselor Sebaya, ULKT, DWP), pendaftaran dengan email UB, fitur Whisper Wall dan Hope Corner, artikel edukasi, FAQ, serta buku saku digital interaktif.',
+    result:
+      'Situs resmi SJW FILKOM UB 2026 berhasil diluncurkan ke produksi sebagai wadah dukungan sebaya, akses informasi konseling, dan ruang aman bagi mahasiswa FILKOM UB.',
+    category: 'web',
+    categoryLabel: 'APLIKASI WEB',
+    tag: 'Next.js',
+    year: '2026',
+    image: '/uploads/sjw-filkom-ub.png',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'UI/UX'],
+    contributions: [
+      'Berperan sebagai Front-end Developer dalam mengimplementasikan antarmuka responsif dan navigasi layanan utama SJW FILKOM UB.',
+      'Membangun tampilan informasi pilar konseling (Konselor Sebaya, ULKT, DWP), daftar profil konselor, serta alur pendaftaran konseling.',
+      'Mengimplementasikan fitur interaktif seperti kartu fun fact harian, Whisper Wall, Hope Corner, bagian FAQ, dan penyematan buku saku digital.',
+      'Berkolaborasi bersama tim IT Solution SGE FILKOM UB untuk integrasi frontend dengan layanan backend hingga rilis produksi.',
+    ],
+    keyFeatures: [
+      'Akses informasi dan pendaftaran layanan konseling (Konselor Sebaya, ULKT, dan DWP) lengkap dengan profil konselor',
+      'Ruang berbagi anonim Whisper Wall dan papan pesan penyemangat Hope Corner berbasis login mahasiswa',
+      'Kartu edukasi harian "Tahukah kamu?", kanal artikel/video, serta bagian FAQ',
+      'Buku saku digital tersemat (flipbook) yang dapat langsung dibaca di dalam situs',
+    ],
+    featured: false,
+    order: 5,
+    liveUrl: 'https://sjwfilkom.ub.ac.id/',
+  },
 ]
