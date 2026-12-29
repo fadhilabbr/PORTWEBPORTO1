@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet, useLocation } from '@tanstack/react-router'
 import { portfolioUseCases } from '../../composition/container'
 import { PROJECT_CATEGORIES } from '../../domain/entities/project'
+import { ArrowUpRightIcon } from '../components/Icons'
 import { AppHeader } from '../components/layout/AppHeader'
 import { MobileDrawer } from '../components/layout/MobileDrawer'
 import { Sidebar } from '../components/layout/Sidebar'
@@ -90,25 +91,28 @@ export function RootLayout() {
                 href={profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
+                className="inline-flex min-h-[36px] items-center gap-0.5 transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
               >
-                GitHub ↗
+                <span>GitHub</span>
+                <ArrowUpRightIcon className="size-3.5 shrink-0" />
               </a>
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
+                className="inline-flex min-h-[36px] items-center gap-0.5 transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
               >
-                LinkedIn ↗
+                <span>LinkedIn</span>
+                <ArrowUpRightIcon className="size-3.5 shrink-0" />
               </a>
               <a
                 href={profile.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
+                className="inline-flex min-h-[36px] items-center gap-0.5 transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
               >
-                Instagram ↗
+                <span>Instagram</span>
+                <ArrowUpRightIcon className="size-3.5 shrink-0" />
               </a>
               <a
                 href={profile.cvUrl}

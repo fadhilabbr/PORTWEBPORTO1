@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { portfolioUseCases } from '../../composition/container'
 import { CATEGORY_LABELS, type Project } from '../../domain/entities/project'
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from '../components/Icons'
 import { Image } from '../components/Image'
 import { useLanguage } from '../hooks/useLanguage'
 
@@ -28,9 +29,10 @@ export function ProjectDetailPage({ project: initialProject }: ProjectDetailPage
           <div className="flex flex-wrap items-center gap-1.5">
             <Link
               to="/projects"
-              className="hover:text-[#005C55] hover:underline hover:underline-offset-2"
+              className="inline-flex items-center gap-1 hover:text-[#005C55] hover:underline hover:underline-offset-2"
             >
-              ← {t.projectDetail.backToAll}
+              <ArrowLeftIcon className="size-3.5 shrink-0" />
+              <span>{t.projectDetail.backToAll}</span>
             </Link>
             <span aria-hidden="true">/</span>
             <Link
@@ -169,9 +171,10 @@ export function ProjectDetailPage({ project: initialProject }: ProjectDetailPage
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[#0F766E] sm:min-h-0"
+                className="inline-flex min-h-[44px] items-center gap-1 underline underline-offset-4 hover:text-[#0F766E] sm:min-h-0"
               >
-                GitHub ↗
+                <span>GitHub</span>
+                <ArrowUpRightIcon className="size-3.5 shrink-0" />
               </a>
             )}
             {project.liveUrl && (
@@ -179,9 +182,10 @@ export function ProjectDetailPage({ project: initialProject }: ProjectDetailPage
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[#0F766E] sm:min-h-0"
+                className="inline-flex min-h-[44px] items-center gap-1 underline underline-offset-4 hover:text-[#0F766E] sm:min-h-0"
               >
-                {t.projectDetail.liveSite}
+                <span>{t.projectDetail.liveSite}</span>
+                <ArrowUpRightIcon className="size-3.5 shrink-0" />
               </a>
             )}
           </div>
@@ -198,7 +202,7 @@ export function ProjectDetailPage({ project: initialProject }: ProjectDetailPage
               params={{ slug: prevProject.slug }}
               className="inline-flex min-h-[44px] items-center gap-1.5 text-[#005C55] hover:text-[#0F766E] hover:underline hover:underline-offset-4 sm:min-h-0"
             >
-              <span aria-hidden="true">←</span>
+              <ArrowLeftIcon className="size-3.5 shrink-0" />
               <span>{prevProject.shortTitle}</span>
             </Link>
           ) : (
@@ -206,7 +210,7 @@ export function ProjectDetailPage({ project: initialProject }: ProjectDetailPage
               to="/projects"
               className="inline-flex min-h-[44px] items-center gap-1.5 text-[#3E4947] hover:text-[#005C55] hover:underline hover:underline-offset-4 sm:min-h-0"
             >
-              <span aria-hidden="true">←</span>
+              <ArrowLeftIcon className="size-3.5 shrink-0" />
               <span>{t.projectDetail.allProjects}</span>
             </Link>
           )}
@@ -218,7 +222,7 @@ export function ProjectDetailPage({ project: initialProject }: ProjectDetailPage
               className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-[#005C55] hover:text-[#0F766E] hover:underline hover:underline-offset-4 sm:min-h-0"
             >
               <span>{nextProject.shortTitle}</span>
-              <span aria-hidden="true">→</span>
+              <ArrowRightIcon className="size-3.5 shrink-0" />
             </Link>
           ) : (
             <Link
@@ -226,7 +230,7 @@ export function ProjectDetailPage({ project: initialProject }: ProjectDetailPage
               className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-[#3E4947] hover:text-[#005C55] hover:underline hover:underline-offset-4 sm:min-h-0"
             >
               <span>{t.projectDetail.viewAllProjects}</span>
-              <span aria-hidden="true">→</span>
+              <ArrowRightIcon className="size-3.5 shrink-0" />
             </Link>
           )}
         </nav>

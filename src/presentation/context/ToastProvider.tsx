@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { CheckIcon, CloseIcon } from '../components/Icons'
+import { AlertCircleIcon, CheckIcon, CloseIcon, InfoIcon } from '../components/Icons'
 import { useLanguage } from '../hooks/useLanguage'
 import { ToastContext, type ToastItem, type ToastVariant } from './toastContext'
 
@@ -93,20 +93,10 @@ export function ToastProvider({ children }: ToastProviderProps) {
                   <CheckIcon className="mt-0.5 size-4 shrink-0 text-[#005C55]" />
                 )}
                 {item.variant === 'error' && (
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-current font-mono text-[10px] font-bold leading-none"
-                  >
-                    !
-                  </span>
+                  <AlertCircleIcon className="mt-0.5 size-4 shrink-0" />
                 )}
                 {item.variant === 'info' && (
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-[#005C55] font-mono text-[10px] font-bold leading-none text-[#005C55]"
-                  >
-                    i
-                  </span>
+                  <InfoIcon className="mt-0.5 size-4 shrink-0 text-[#005C55]" />
                 )}
                 <p className="font-mono text-[12px] leading-[18px]">{item.message}</p>
               </div>

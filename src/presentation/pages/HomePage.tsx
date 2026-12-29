@@ -3,7 +3,7 @@ import { portfolioUseCases } from '../../composition/container'
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard'
 import { useLanguage } from '../hooks/useLanguage'
 import { useToast } from '../hooks/useToast'
-import { CheckIcon, CopyIcon } from '../components/Icons'
+import { ArrowRightIcon, CheckIcon, CopyIcon } from '../components/Icons'
 import { Image } from '../components/Image'
 import { ProjectCard } from '../components/ProjectCard'
 
@@ -127,7 +127,7 @@ export function HomePage() {
             className="inline-flex min-h-[36px] items-center gap-1 font-mono text-[12px] leading-[16px] text-[#005C55] underline underline-offset-4 transition-colors duration-150 hover:text-[#0F766E] sm:min-h-0"
           >
             <span>{t.home.viewDirectory}</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRightIcon className="size-3.5 shrink-0" />
           </Link>
         </div>
 

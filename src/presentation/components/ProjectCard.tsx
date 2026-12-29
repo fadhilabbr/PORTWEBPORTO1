@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { CATEGORY_LABELS, type Project } from '../../domain/entities/project'
 import { useLanguage } from '../hooks/useLanguage'
+import { ArrowRightIcon } from './Icons'
 import { Image } from './Image'
 
 interface ProjectCardProps {
@@ -65,7 +66,7 @@ export function ProjectCard({
           <span>
             {t.projectCard.openPrefix} {project.shortTitle}
           </span>
-          <span aria-hidden="true">→</span>
+          <ArrowRightIcon className="size-3.5 shrink-0" />
         </Link>
       </footer>
     </article>

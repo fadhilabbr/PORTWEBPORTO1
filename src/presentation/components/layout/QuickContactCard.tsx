@@ -4,7 +4,7 @@ import { sendContactEmail } from '../../../infrastructure/services/emailService'
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard'
 import { useLanguage } from '../../hooks/useLanguage'
 import { useToast } from '../../hooks/useToast'
-import { CheckIcon, CopyIcon } from '../Icons'
+import { ArrowUpRightIcon, CheckIcon, CopyIcon } from '../Icons'
 
 interface QuickContactCardProps {
   profile: ProfileInfo
@@ -185,25 +185,28 @@ export function QuickContactCard({ profile }: QuickContactCardProps) {
           href={profile.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[36px] items-center justify-start whitespace-nowrap transition-colors duration-150 hover:text-[#005C55] lg:min-h-0"
+          className="inline-flex min-h-[36px] items-center justify-start gap-0.5 whitespace-nowrap transition-colors duration-150 hover:text-[#005C55] lg:min-h-0"
         >
-          GitHub ↗
+          <span>GitHub</span>
+          <ArrowUpRightIcon className="size-3 shrink-0" />
         </a>
         <a
           href={profile.linkedinUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[36px] items-center justify-center whitespace-nowrap transition-colors duration-150 hover:text-[#005C55] lg:min-h-0"
+          className="inline-flex min-h-[36px] items-center justify-center gap-0.5 whitespace-nowrap transition-colors duration-150 hover:text-[#005C55] lg:min-h-0"
         >
-          LinkedIn ↗
+          <span>LinkedIn</span>
+          <ArrowUpRightIcon className="size-3 shrink-0" />
         </a>
         <a
           href={profile.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[36px] items-center justify-end whitespace-nowrap transition-colors duration-150 hover:text-[#005C55] lg:min-h-0"
+          className="inline-flex min-h-[36px] items-center justify-end gap-0.5 whitespace-nowrap transition-colors duration-150 hover:text-[#005C55] lg:min-h-0"
         >
-          Instagram ↗
+          <span>Instagram</span>
+          <ArrowUpRightIcon className="size-3 shrink-0" />
         </a>
       </div>
     </div>
