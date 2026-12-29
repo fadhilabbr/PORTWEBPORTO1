@@ -1,24 +1,26 @@
 import { Link } from '@tanstack/react-router'
 import { portfolioUseCases } from '../../composition/container'
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard'
+import { useLanguage } from '../hooks/useLanguage'
 import { useToast } from '../hooks/useToast'
 import { CheckIcon, CopyIcon } from '../components/Icons'
 import { Image } from '../components/Image'
 import { ProjectCard } from '../components/ProjectCard'
 
 export function HomePage() {
-  const profile = portfolioUseCases.getProfile()
-  const featuredProjects = portfolioUseCases.getFeaturedProjects()
-  const experiences = portfolioUseCases.getExperiences()
+  const { locale, t } = useLanguage()
+  const profile = portfolioUseCases.getProfile(locale)
+  const featuredProjects = portfolioUseCases.getFeaturedProjects(locale)
+  const experiences = portfolioUseCases.getExperiences(locale)
   const { copied, copy } = useCopyToClipboard()
   const toast = useToast()
 
   const handleCopyEmail = async () => {
     const ok = await copy(profile.email)
     if (ok) {
-      toast.success('Alamat email berhasil disalin.')
+      toast.success(t.home.copySuccessToast)
     } else {
-      toast.error('Gagal menyalin email. Silakan salin secara manual.')
+      toast.error(t.home.copyErrorToast)
     }
   }
 
@@ -27,7 +29,7 @@ export function HomePage() {
       {/* Hero / Profile Summary */}
       <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#BDC9C6] pb-3.5 font-mono text-[12px] leading-[16px] text-[#3E4947]">
-          <span>Ringkasan Profil</span>
+          <span>{t.home.profileSummary}</span>
           <span>{profile.based}</span>
         </div>
 
@@ -59,20 +61,20 @@ export function HomePage() {
                 to="/projects"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[#005C55] px-5 py-2 font-mono text-[13px] font-medium leading-[18px] text-white transition-[background-color,transform] duration-150 ease-out hover:bg-[#0F766E] active:scale-[0.97] sm:min-h-[40px]"
               >
-                Lihat Semua Proyek
+                {t.home.viewAllProjects}
               </Link>
               <div className="inline-flex items-center gap-2">
                 <a
                   href={`mailto:${profile.email}`}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-[4px] px-1 font-mono text-[13px] leading-[18px] text-[#005C55] underline underline-offset-4 transition-colors duration-150 hover:text-[#0F766E] sm:min-h-[40px]"
                 >
-                  Hubungi via email
+                  {t.home.contactViaEmail}
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  aria-label={copied ? 'Email tersalin' : 'Salin alamat email'}
-                  title={copied ? 'Email tersalin' : 'Salin alamat email'}
+                  aria-label={copied ? t.home.emailCopied : t.home.copyEmail}
+                  title={copied ? t.home.emailCopied : t.home.copyEmail}
                   className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#BDC9C6] bg-[#F1F4F3] text-[#3E4947] transition-[border-color,color,transform] duration-150 ease-out hover:border-[#005C55] hover:text-[#005C55] active:scale-[0.94] sm:min-h-[34px] sm:min-w-[34px]"
                 >
                   {copied ? (
@@ -82,7 +84,7 @@ export function HomePage() {
                   )}
                 </button>
                 <span aria-live="polite" className="sr-only">
-                  {copied ? 'Alamat email berhasil disalin' : ''}
+                  {copied ? t.home.copySuccessToast : ''}
                 </span>
               </div>
             </div>
@@ -101,7 +103,7 @@ export function HomePage() {
             </div>
             <figcaption className="flex items-center justify-between gap-2 px-1 pb-0.5 pt-2.5 font-mono text-[11px] leading-[14px]">
               <span className="truncate font-medium text-[#181C1C]">
-                Universitas Brawijaya
+                {t.home.universityName}
               </span>
               <span className="shrink-0 tabular-nums text-[#005C55]">IF ’25</span>
             </figcaption>
@@ -114,15 +116,17 @@ export function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#BDC9C6] pb-3">
           <div>
             <h2 className="font-display text-[22px] font-semibold leading-[28px] tracking-[-0.015em] text-[#181C1C]">
-              Proyek Unggulan
+              {t.home.featuredProjects}
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#3E4947]">Fokus: {profile.focus}</p>
+            <p className="mt-0.5 text-[13px] text-[#3E4947]">
+              {t.home.focusPrefix} {profile.focus}
+            </p>
           </div>
           <Link
             to="/projects"
             className="inline-flex min-h-[36px] items-center gap-1 font-mono text-[12px] leading-[16px] text-[#005C55] underline underline-offset-4 transition-colors duration-150 hover:text-[#0F766E] sm:min-h-0"
           >
-            <span>Lihat direktori proyek</span>
+            <span>{t.home.viewDirectory}</span>
             <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -144,7 +148,7 @@ export function HomePage() {
       <section className="flex flex-col gap-5">
         <div className="border-b border-[#BDC9C6] pb-3">
           <h2 className="font-display text-[22px] font-semibold leading-[28px] tracking-[-0.015em] text-[#181C1C]">
-            Pengalaman &amp; Pendidikan
+            {t.home.experienceAndEducation}
           </h2>
         </div>
 

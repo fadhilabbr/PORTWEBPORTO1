@@ -5,6 +5,7 @@ import {
   type Project,
   type ProjectCategory,
 } from '../../../domain/entities/project'
+import { useLanguage } from '../../hooks/useLanguage'
 import { BriefcaseIcon, CloseIcon, FolderIcon, UserIcon } from '../Icons'
 import { Image } from '../Image'
 import { QuickContactCard } from './QuickContactCard'
@@ -36,6 +37,8 @@ export function Sidebar({
   onNavigate,
   onCloseMobile,
 }: SidebarProps) {
+  const { t } = useLanguage()
+
   return (
     <div className="flex h-full flex-col justify-between gap-6">
       <div className="flex flex-col gap-5">
@@ -52,20 +55,20 @@ export function Sidebar({
           )}
           <div className="min-w-0 flex-1">
             <span className="font-mono text-[11px] leading-[14px] tracking-[0.2px] text-[#005C55]">
-              Portofolio
+              {t.sidebar.portfolioEyebrow}
             </span>
             <p className="truncate font-display text-[18px] font-semibold leading-[24px] text-[#181C1C]">
               {profile.name}
             </p>
             <p className="truncate text-[12px] leading-[18px] text-[#3E4947]">
-              Malang, Indonesia
+              {t.sidebar.location}
             </p>
           </div>
           {onCloseMobile && (
             <button
               type="button"
               onClick={onCloseMobile}
-              aria-label="Tutup menu navigasi"
+              aria-label={t.sidebar.closeMenuLabel}
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[#BDC9C6] bg-white text-[#3E4947] transition-[border-color,color,transform] duration-150 ease-out hover:border-[#005C55] hover:text-[#005C55] active:scale-[0.97] lg:hidden"
             >
               <CloseIcon className="size-4" />
@@ -73,7 +76,7 @@ export function Sidebar({
           )}
         </div>
 
-        <nav aria-label="Navigasi portofolio" className="flex flex-col gap-1 text-[14px]">
+        <nav aria-label={t.sidebar.navLabel} className="flex flex-col gap-1 text-[14px]">
           <Link
             to="/"
             onClick={onNavigate}
@@ -85,12 +88,12 @@ export function Sidebar({
             }}
           >
             <UserIcon className="size-4 shrink-0 text-[#005C55]" />
-            <span>Profil</span>
+            <span>{t.sidebar.profile}</span>
           </Link>
 
           <div className="flex items-center gap-1.5 px-2 pb-1 pt-4 font-mono text-[12px] font-medium leading-[16px] text-[#3E4947]">
             <BriefcaseIcon className="size-3.5 shrink-0" />
-            <span>Karya pilihan</span>
+            <span>{t.sidebar.featuredWork}</span>
           </div>
 
           <div className="flex flex-col gap-0.5 pl-3">
@@ -113,7 +116,7 @@ export function Sidebar({
 
           <div className="flex items-center gap-1.5 px-2 pb-1 pt-4 font-mono text-[12px] font-medium leading-[16px] text-[#3E4947]">
             <FolderIcon className="size-3.5 shrink-0" />
-            <span>Direktori proyek</span>
+            <span>{t.sidebar.projectDirectory}</span>
           </div>
 
           <div className="flex flex-col gap-2 pl-3">
@@ -124,7 +127,7 @@ export function Sidebar({
               className={navItemClass}
               activeProps={navActiveProps}
             >
-              <span>Semua Proyek</span>
+              <span>{t.sidebar.allProjects}</span>
               <span className="font-mono text-[12px] font-normal tabular-nums leading-[14px]">
                 {totalProjects}
               </span>

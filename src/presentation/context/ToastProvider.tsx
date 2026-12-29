@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { CheckIcon, CloseIcon } from '../components/Icons'
+import { useLanguage } from '../hooks/useLanguage'
 import { ToastContext, type ToastItem, type ToastVariant } from './toastContext'
 
 const DEFAULT_DURATION: Record<ToastVariant, number> = {
@@ -19,6 +20,7 @@ interface ToastProviderProps {
 }
 
 export function ToastProvider({ children }: ToastProviderProps) {
+  const { t } = useLanguage()
   const [toasts, setToasts] = useState<ToastItem[]>([])
   const nextIdRef = useRef(1)
   const timersRef = useRef<Map<number, number>>(new Map())
@@ -76,7 +78,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
 
       {toasts.length > 0 && (
         <div
-          aria-label="Notifikasi"
+          aria-label={t.toast.regionLabel}
           className="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex w-[min(360px,calc(100vw-2rem))] flex-col gap-2"
         >
           {toasts.map((item) => (
@@ -111,7 +113,7 @@ export function ToastProvider({ children }: ToastProviderProps) {
               <button
                 type="button"
                 onClick={() => dismiss(item.id)}
-                aria-label="Tutup notifikasi"
+                aria-label={t.toast.closeLabel}
                 className="inline-flex size-6 shrink-0 items-center justify-center rounded-[4px] opacity-70 transition-opacity hover:opacity-100"
               >
                 <CloseIcon className="size-3.5" />

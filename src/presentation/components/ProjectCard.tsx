@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { CATEGORY_LABELS, type Project } from '../../domain/entities/project'
+import { useLanguage } from '../hooks/useLanguage'
 import { Image } from './Image'
 
 interface ProjectCardProps {
@@ -15,6 +16,8 @@ export function ProjectCard({
   headingAs: HeadingTag = 'h2',
   eager = false,
 }: ProjectCardProps) {
+  const { t } = useLanguage()
+
   return (
     <article className="group flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#BDC9C6] bg-[#F1F4F3] transition-[border-color] duration-150 ease-out hover:border-[#005C55]">
       <div>
@@ -59,7 +62,9 @@ export function ProjectCard({
           params={{ slug: project.slug }}
           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] font-mono text-[12px] leading-[16px] tracking-[0.2px] text-[#005C55] underline underline-offset-4 transition-colors duration-150 ease-out hover:text-[#0F766E] sm:min-h-[32px]"
         >
-          <span>Buka {project.shortTitle}</span>
+          <span>
+            {t.projectCard.openPrefix} {project.shortTitle}
+          </span>
           <span aria-hidden="true">→</span>
         </Link>
       </footer>

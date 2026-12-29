@@ -1,5 +1,7 @@
+import { DEFAULT_LOCALE, type Locale } from '../../domain/entities/locale'
 import type { PortfolioRepository } from '../../domain/repositories/portfolioRepository'
 
 export function createGetExperiencesUseCase(repository: PortfolioRepository) {
-  return () => [...repository.getExperiences()].sort((a, b) => a.order - b.order)
+  return (locale: Locale = DEFAULT_LOCALE) =>
+    [...repository.getExperiences(locale)].sort((a, b) => a.order - b.order)
 }

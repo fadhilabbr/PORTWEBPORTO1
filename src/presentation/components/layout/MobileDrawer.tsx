@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
+import { useLanguage } from '../../hooks/useLanguage'
 
 interface MobileDrawerProps {
   open: boolean
@@ -7,6 +8,8 @@ interface MobileDrawerProps {
 }
 
 export function MobileDrawer({ open, onClose, children }: MobileDrawerProps) {
+  const { t } = useLanguage()
+
   useEffect(() => {
     if (!open) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -25,7 +28,7 @@ export function MobileDrawer({ open, onClose, children }: MobileDrawerProps) {
       className="fixed inset-0 z-40 flex lg:hidden"
       role="dialog"
       aria-modal="true"
-      aria-label="Menu navigasi portofolio"
+      aria-label={t.layout.mobileDrawerLabel}
     >
       <div
         aria-hidden="true"

@@ -2,13 +2,17 @@ import { Link } from '@tanstack/react-router'
 import { portfolioUseCases } from '../../composition/container'
 import { CATEGORY_LABELS, type Project } from '../../domain/entities/project'
 import { Image } from '../components/Image'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface ProjectDetailPageProps {
   project: Project
 }
 
-export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
-  const allProjects = portfolioUseCases.getProjects()
+export function ProjectDetailPage({ project: initialProject }: ProjectDetailPageProps) {
+  const { locale, t } = useLanguage()
+  const project =
+    portfolioUseCases.getProjectBySlug(initialProject.slug, locale) ?? initialProject
+  const allProjects = portfolioUseCases.getProjects(locale)
   const currentIndex = allProjects.findIndex((item) => item.slug === project.slug)
   const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : undefined
   const nextProject =
@@ -26,7 +30,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               to="/projects"
               className="hover:text-[#005C55] hover:underline hover:underline-offset-2"
             >
-              ← Semua Proyek
+              ← {t.projectDetail.backToAll}
             </Link>
             <span aria-hidden="true">/</span>
             <Link
@@ -80,35 +84,41 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
         </figcaption>
       </figure>
 
-      {/* Ringkasan */}
+      {/* Overview */}
       <section className="flex flex-col gap-2">
-        <h2 className="font-mono text-[13px] font-medium text-[#3E4947]">Ringkasan</h2>
+        <h2 className="font-mono text-[13px] font-medium text-[#3E4947]">
+          {t.projectDetail.overview}
+        </h2>
         <p className="max-w-prose text-[14px] leading-[23px] text-[#181C1C]">
           {project.overview}
         </p>
       </section>
 
-      {/* Masalah & Solusi */}
+      {/* Problem & Solution */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-[12px] border border-[#BDC9C6] bg-[#F1F4F3] p-5">
-          <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Masalah</h2>
+          <h2 className="font-mono text-[13px] font-medium text-[#005C55]">
+            {t.projectDetail.problem}
+          </h2>
           <p className="mt-2 text-[14px] leading-[22px] text-[#3E4947]">
             {project.problem}
           </p>
         </div>
         <div className="rounded-[12px] border border-[#BDC9C6] bg-[#F1F4F3] p-5">
-          <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Solusi</h2>
+          <h2 className="font-mono text-[13px] font-medium text-[#005C55]">
+            {t.projectDetail.solution}
+          </h2>
           <p className="mt-2 text-[14px] leading-[22px] text-[#3E4947]">
             {project.solution}
           </p>
         </div>
       </section>
 
-      {/* Kontribusi & Fitur Utama */}
+      {/* Contributions & Key Features */}
       <section className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <h2 className="font-mono text-[13px] font-medium text-[#3E4947]">
-            Kontribusi saya
+            {t.projectDetail.contributions}
           </h2>
           <ul className="list-disc space-y-1.5 pl-5 text-[14px] leading-[22px] text-[#181C1C]">
             {project.contributions.map((item) => (
@@ -119,7 +129,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
         <div className="flex flex-col gap-2">
           <h2 className="font-mono text-[13px] font-medium text-[#3E4947]">
-            Fitur utama
+            {t.projectDetail.keyFeatures}
           </h2>
           <ul className="list-disc space-y-1.5 pl-5 text-[14px] leading-[22px] text-[#181C1C]">
             {project.keyFeatures.map((item) => (
@@ -129,9 +139,11 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
         </div>
       </section>
 
-      {/* Hasil */}
+      {/* Result */}
       <section className="rounded-[12px] border border-[#005C55]/30 bg-[#E1EEEA]/50 p-5">
-        <h2 className="font-mono text-[13px] font-medium text-[#005C55]">Hasil</h2>
+        <h2 className="font-mono text-[13px] font-medium text-[#005C55]">
+          {t.projectDetail.result}
+        </h2>
         <p className="mt-1.5 text-[14px] leading-[22px] text-[#181C1C]">
           {project.result}
         </p>
@@ -169,7 +181,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-[#0F766E] sm:min-h-0"
               >
-                Situs Langsung ↗
+                {t.projectDetail.liveSite}
               </a>
             )}
           </div>
@@ -177,7 +189,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
         {/* Previous / Next Project Navigation */}
         <nav
-          aria-label="Navigasi antar proyek"
+          aria-label={t.projectDetail.projectNavLabel}
           className="flex flex-wrap items-center justify-between gap-3 border-t border-[#BDC9C6] pt-4 font-mono text-[12px] leading-[16px]"
         >
           {prevProject ? (
@@ -195,7 +207,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               className="inline-flex min-h-[44px] items-center gap-1.5 text-[#3E4947] hover:text-[#005C55] hover:underline hover:underline-offset-4 sm:min-h-0"
             >
               <span aria-hidden="true">←</span>
-              <span>Semua Proyek</span>
+              <span>{t.projectDetail.allProjects}</span>
             </Link>
           )}
 
@@ -213,7 +225,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
               to="/projects"
               className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-[#3E4947] hover:text-[#005C55] hover:underline hover:underline-offset-4 sm:min-h-0"
             >
-              <span>Lihat Semua Proyek</span>
+              <span>{t.projectDetail.viewAllProjects}</span>
               <span aria-hidden="true">→</span>
             </Link>
           )}

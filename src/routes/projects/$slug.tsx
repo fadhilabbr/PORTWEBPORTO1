@@ -17,12 +17,5 @@ export const Route = createFileRoute('/projects/$slug')({
     return project
   },
   component: ProjectDetailRoute,
-  notFoundComponent: () => (
-    <NotFoundState
-      title="Proyek tidak ditemukan"
-      description="Proyek yang Anda cari tidak tersedia atau tautannya sudah berubah."
-      ctaLabel="Lihat semua proyek"
-      ctaTo="/projects"
-    />
-  ),
+  notFoundComponent: () => <NotFoundState variant="project" ctaTo="/projects" />,
 })

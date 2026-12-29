@@ -6,34 +6,40 @@ import {
   type ProjectCategory,
 } from '../../domain/entities/project'
 import { ProjectCard } from '../components/ProjectCard'
+import { useLanguage } from '../hooks/useLanguage'
 
 interface ProjectsPageProps {
   category?: ProjectCategory
 }
 
 export function ProjectsPage({ category }: ProjectsPageProps) {
-  const allProjects = portfolioUseCases.getProjects()
+  const { locale, t } = useLanguage()
+  const allProjects = portfolioUseCases.getProjects(locale)
   const availableCategories = PROJECT_CATEGORIES.filter((item) =>
     allProjects.some((project) => project.category === item),
   )
-  const filteredProjects = portfolioUseCases.getProjects(category)
+  const filteredProjects = portfolioUseCases.getProjects(locale, category)
 
   return (
     <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#BDC9C6] pb-3.5 font-mono text-[12px] leading-[16px] text-[#3E4947]">
         <span>
-          Direktori Proyek{category ? ` / ${CATEGORY_LABELS[category]}` : ''}
+          {t.projects.directoryTitle}
+          {category ? ` / ${CATEGORY_LABELS[category]}` : ''}
         </span>
-        <span className="tabular-nums">{filteredProjects.length} proyek ditampilkan</span>
+        <span className="tabular-nums">
+          {t.projects.countLabel(filteredProjects.length)}
+        </span>
       </div>
 
       <div className="flex flex-col gap-1">
         <h1 className="font-display text-[28px] font-bold leading-[34px] tracking-[-0.02em] text-[#181C1C]">
-          {category ? `Proyek ${CATEGORY_LABELS[category]}` : 'Semua Proyek'}
+          {category
+            ? t.projects.categoryHeading(CATEGORY_LABELS[category])
+            : t.projects.allProjectsHeading}
         </h1>
         <p className="max-w-prose text-[14px] leading-[22px] text-[#3E4947]">
-          Kumpulan karya pengembangan web, robotika, dan sistem UAV yang pernah saya
-          kerjakan. Pilih kategori untuk menelusuri proyek yang relevan.
+          {t.projects.description}
         </p>
       </div>
 
@@ -47,7 +53,7 @@ export function ProjectsPage({ category }: ProjectsPageProps) {
               : 'border-[#BDC9C6] bg-white text-[#3E4947] hover:border-[#005C55] hover:text-[#005C55]'
           }`}
         >
-          Semua
+          {t.projects.allFilter}
         </Link>
 
         {availableCategories.map((item) => {
@@ -83,7 +89,7 @@ export function ProjectsPage({ category }: ProjectsPageProps) {
         </div>
       ) : (
         <div className="rounded-[12px] border border-dashed border-[#BDC9C6] bg-[#F1F4F3] py-12 text-center font-mono text-[13px] text-[#3E4947]">
-          Belum ada proyek pada kategori ini.
+          {t.projects.emptyState}
         </div>
       )}
     </section>

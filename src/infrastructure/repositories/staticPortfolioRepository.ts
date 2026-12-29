@@ -1,32 +1,42 @@
+import { DEFAULT_LOCALE, type Locale } from '../../domain/entities/locale'
 import type { ExperienceItem, ProfileInfo } from '../../domain/entities/profile'
 import type { Project, ProjectCategory } from '../../domain/entities/project'
 import type { PortfolioRepository } from '../../domain/repositories/portfolioRepository'
-import { experiencesData, profileData } from '../data/profile.data'
-import { projectsData } from '../data/projects.data'
+import { experiencesDataByLocale, profileDataByLocale } from '../data/profile.data'
+import { getProjectsData } from '../data/projects.data'
 
 export class StaticPortfolioRepository implements PortfolioRepository {
-  getProfile(): ProfileInfo {
-    return profileData
+  getProfile(locale: Locale = DEFAULT_LOCALE): ProfileInfo {
+    return profileDataByLocale[locale]
   }
 
-  getExperiences(): ExperienceItem[] {
-    return [...experiencesData]
+  getExperiences(locale: Locale = DEFAULT_LOCALE): ExperienceItem[] {
+    return [...experiencesDataByLocale[locale]]
   }
 
-  getProjects(category?: ProjectCategory): Project[] {
-    const sorted = [...projectsData].sort((a, b) => a.order - b.order)
+  getProjects(
+    locale: Locale = DEFAULT_LOCALE,
+    category?: ProjectCategory,
+  ): Project[] {
+    const sorted = getProjectsData(locale).sort((a, b) => a.order - b.order)
     if (!category) return sorted
     return sorted.filter((project) => project.category === category)
   }
 
-  getFeaturedProjects(limit = 3): Project[] {
-    return [...projectsData]
+  getFeaturedProjects(
+    locale: Locale = DEFAULT_LOCALE,
+    limit = 3,
+  ): Project[] {
+    return getProjectsData(locale)
       .filter((project) => project.featured)
       .sort((a, b) => a.order - b.order)
       .slice(0, limit)
   }
 
-  getProjectBySlug(slug: string): Project | undefined {
-    return projectsData.find((project) => project.slug === slug)
+  getProjectBySlug(
+    slug: string,
+    locale: Locale = DEFAULT_LOCALE,
+  ): Project | undefined {
+    return getProjectsData(locale).find((project) => project.slug === slug)
   }
 }

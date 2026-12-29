@@ -5,12 +5,13 @@ import { PROJECT_CATEGORIES } from '../../domain/entities/project'
 import { AppHeader } from '../components/layout/AppHeader'
 import { MobileDrawer } from '../components/layout/MobileDrawer'
 import { Sidebar } from '../components/layout/Sidebar'
-import { ToastProvider } from '../context/ToastProvider'
+import { useLanguage } from '../hooks/useLanguage'
 
 export function RootLayout() {
-  const profile = portfolioUseCases.getProfile()
-  const featuredProjects = portfolioUseCases.getFeaturedProjects()
-  const allProjects = portfolioUseCases.getProjects()
+  const { locale, t } = useLanguage()
+  const profile = portfolioUseCases.getProfile(locale)
+  const featuredProjects = portfolioUseCases.getFeaturedProjects(locale)
+  const allProjects = portfolioUseCases.getProjects(locale)
   const availableCategories = PROJECT_CATEGORIES.filter((category) =>
     allProjects.some((project) => project.category === category),
   )
@@ -23,13 +24,12 @@ export function RootLayout() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <ToastProvider>
-      <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#181C1C]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#181C1C]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-[6px] focus:bg-[#005C55] focus:px-4 focus:py-2 focus:font-mono focus:text-[13px] focus:text-white"
       >
-        Lewati ke konten utama
+        {t.layout.skipToContent}
       </a>
 
       <AppHeader
@@ -76,7 +76,7 @@ export function RootLayout() {
                 © {currentYear} {profile.name}
               </span>
               <span aria-hidden="true">·</span>
-              <span>Universitas Brawijaya, Malang</span>
+              <span>{t.layout.footerLocation}</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -115,13 +115,12 @@ export function RootLayout() {
                 download="CV_ATS_Rifqi_Fadhil_Abrar.pdf"
                 className="inline-flex min-h-[36px] items-center transition-colors duration-150 hover:text-[#005C55] sm:min-h-0"
               >
-                Unduh CV
+                {t.layout.downloadCv}
               </a>
             </div>
           </footer>
         </main>
       </div>
     </div>
-    </ToastProvider>
   )
 }
